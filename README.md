@@ -25,6 +25,14 @@ Agent Skills are structured documentation files that AI coding assistants (Claud
 
 ## Installation
 
+### skills CLI
+
+With the [skills CLI](https://skills.sh), one command adds the pack to the coding agents it supports:
+
+```bash
+npx skills add Chronary/chronary-skills
+```
+
 ### One-liner installer
 
 macOS / Linux / WSL:
