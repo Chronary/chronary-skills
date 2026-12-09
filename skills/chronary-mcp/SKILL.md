@@ -120,6 +120,10 @@ The MCP server exposes all 50 Chronary toolkit tools. Read-only tools (queries, 
 
 **Requires confirmation:** `create_calendar`, `update_calendar`, `delete_calendar`, `create_event`, `update_event`, `cancel_event`, `confirm_event`, `release_event`, `create_agent`, `update_agent`, `delete_agent`, `create_proposal`, `respond_to_proposal`, `resolve_proposal`, `cancel_proposal`, `set_availability_rules`, `clear_availability_rules`, `create_webhook`, `update_webhook`, `delete_webhook`, `subscribe_ical`, `update_ical_subscription`, `delete_ical_subscription`, `sync_ical_subscription`, `pause_ical_subscription`, `resume_ical_subscription`, `create_scoped_key`, `revoke_scoped_key`, `accept_terms`
 
+## Refusing double bookings
+
+Pass `prevent_overlaps: true` to `create_calendar` or `update_calendar` (off by default, every plan). On that calendar, when two callers race for one slot, exactly one booking succeeds. The other `create_event` returns a tool error the model can read, `{ "error": "event_conflict", "conflicting_event_ids": [...] }`, so the agent can offer the next free time from `get_availability`. Guide: https://docs.chronary.ai/guides/double-booking/
+
 ## Selective Tool Loading
 
 Load only specific tools:

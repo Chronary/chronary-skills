@@ -113,6 +113,19 @@ Event statuses: `confirmed`, `tentative`, `cancelled`
 Event sources: `internal` (created via API), `external_ical` (synced from iCal feed)
 Filterable by: `start_after`, `start_before`, `status`, `source`
 
+### Refusing double bookings
+
+Checking availability first is not enough: two agents can see the same free slot and both book it. Set `prevent_overlaps: true` on the calendar (on create, or `PATCH /v1/calendars/{id}`). It is off by default and available on every plan. Once it is on:
+
+- No two active events (`confirmed`, `tentative` or `hold`) that have not ended overlap. When many writes race for one slot, exactly one succeeds.
+- A write that would overlap returns `409` with `error.code: "event_conflict"` and up to 10 `conflicting_event_ids`. Nothing was written. Pick another free slot (from availability) and try again; don't retry the same time. If `conflicting_event_ids` is empty, the event in the way just moved, so the same request can be sent again.
+- Back-to-back events don't overlap: an event ending at 10:00 and one starting at 10:00 are fine.
+- Turning it on for a calendar that already has overlapping future events returns `409` with `code: "calendar_has_overlaps"` (or `calendar_has_recurring_series`) and the events in the way.
+
+Send an `Idempotency-Key` header on `POST` requests you may retry: a retried create with the same key returns the first event instead of booking twice.
+
+Full guide: https://docs.chronary.ai/guides/double-booking/
+
 ### Availability
 
 | Method | Path | Description |
