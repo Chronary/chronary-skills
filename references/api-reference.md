@@ -9,7 +9,7 @@ npm install @chronary/sdk
 ```typescript
 import Chronary from '@chronary/sdk';
 
-const client = new Chronary({ apiKey: 'chr_sk_live_...' });
+const client = new Chronary({ apiKey: 'chr_sk_...' });
 ```
 
 ## Configuration
